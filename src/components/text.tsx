@@ -1,11 +1,12 @@
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { twMerge } from "tailwind-merge";
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const textVariants = cva("font-sans text-gray-400", {
+export const textVariants = cva("font-sans text-gray-200", {
   variants: {
     variant: {
-      "title-lg": "font-sans text-[2rem]/6 font-bold",
+      "title-lg": "font-sans text-2xl/8 font-bold",
       "title-md": "font-sans text-base/6 font-bold",
       "title-sm": "font-sans text-sm/5 font-bold",
       "text-md": "font-sans text-base/6 font-normal",
@@ -33,7 +34,7 @@ export default function Text({
   return React.createElement(
     as,
     {
-      className: textVariants({ variant, className }),
+      className: twMerge(textVariants({ variant, className })),
       ...props,
     },
     children
