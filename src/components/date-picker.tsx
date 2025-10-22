@@ -8,21 +8,17 @@ import Calendar from "../assets/icons/CalendarBlank.svg?react";
 import { twMerge } from "tailwind-merge";
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const datePickerVariantsContainer = 
-  cva(
-    "cursor-pointer focus-within:border-yellow-dark transition-colors p-3 rounded-xl border border-gray-500 flex items-center justify-center gap-2"
-  )
-
+export const datePickerVariantsContainer = cva(
+  "cursor-pointer focus-within:border-yellow-dark transition-colors p-3 rounded-xl border border-gray-500 flex items-center justify-center gap-2"
+);
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const datePickerVariantsIcon = cva("size-5 fill-yellow")
+export const datePickerVariantsIcon = cva("size-5 fill-yellow");
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const datePickerVariantsInput = 
-  cva(
-    "cursor-pointer w-full outline-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-inner-spin-button]:hidden [&::-webkit-outer-spin-button]:hidden"
-  )
-
+export const datePickerVariantsInput = cva(
+  "cursor-pointer w-full outline-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-inner-spin-button]:hidden [&::-webkit-outer-spin-button]:hidden"
+);
 
 interface DatePickerProps
   extends React.ComponentProps<"input">,
@@ -49,15 +45,18 @@ export default function DatePicker({
     <button
       className={twMerge(datePickerVariantsContainer({ className }))}
       onClick={openDatePicker}
+      type="button"
     >
       <Icon svg={icon} className={datePickerVariantsIcon()} />
 
       <input
         ref={dateRef}
         type="date"
-        className={twMerge(datePickerVariantsInput({
-          className: twMerge(textVariants({ className: "text-gray-200" })),
-        }))}
+        className={twMerge(
+          datePickerVariantsInput({
+            className: twMerge(textVariants({ className: "text-gray-200" })),
+          })
+        )}
         min={new Date().toISOString().split("T")[0]}
         {...props}
       />
